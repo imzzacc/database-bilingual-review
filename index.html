@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>数据库 · 三天中英对照</title>
+    <meta
+      name="description"
+      content="按原页复习数据库，配有 580 页中英讲解、三天计划、常用词表和英文自测。"
+    />
+    <meta name="theme-color" content="#123d3e" />
+    <meta property="og:title" content="数据库双语伴读 · 三天复习计划" />
+    <meta property="og:description" content="课件原页与中文讲解并排看，支持逐页分享、查词和英文练习。" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="line">
+        <button class="brand" onclick="home()"><i>DB</i>数据库双语伴读</button>
+        <div class="grow"></div>
+        <span class="stats" id="stats"></span><button id="goHome" onclick="home()">三天计划</button
+        ><button id="goRead" onclick="show(pos)">逐页读</button
+        ><button onclick="browse('find')">目录与搜索</button
+        ><button onclick="browse('dict')">词表</button><button onclick="browse('star')">待复习</button
+        ><button id="goQuiz" onclick="quiz(qi)">英文自测</button>
+      </div>
+    </header>
+    <div class="meter"><i id="meter"></i></div>
+    <main id="main"></main>
+    <dialog id="panel">
+      <div class="dhead">
+        <div class="row">
+          <h2 id="pt" class="grow"></h2>
+          <button onclick="panel.close()">关闭</button>
+        </div>
+        <input
+          type="search"
+          id="lookup"
+          autocomplete="off"
+          placeholder="输入中文或英文，例如 候选键、candidate key"
+        />
+        <div class="sub" id="nmatch"></div>
+      </div>
+      <div id="results" class="list"></div>
+    </dialog>
+    <dialog id="zoom">
+      <button class="close" onclick="zoom.close()">关闭大图</button
+      ><img id="bigimg" alt="原页大图，点击切换缩放" onclick="zoom.classList.toggle('zoomed')" />
+    </dialog>
+
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <dialog id="sharebox">
+      <div class="dhead">
+        <div class="row">
+          <h2 class="grow">分享链接</h2>
+          <button onclick="document.getElementById('sharebox').close()">关闭</button>
+        </div>
+        <p>复制下面的链接，发给一起复习的朋友。</p>
+        <input id="copytext" readonly aria-label="页面链接" onclick="this.select()" />
+      </div>
+    </dialog>
+    <noscript>请在浏览器里启用 JavaScript 以使用搜索、翻页和自测。</noscript>
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
